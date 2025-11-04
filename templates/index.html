@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🧠 Image to Text (OCR)</title>
+  <style>
+    body { font-family: Arial; text-align: center; margin-top: 50px; }
+    form { margin-bottom: 30px; }
+    img { max-width: 400px; margin-top: 20px; border-radius: 8px; }
+    .result { font-size: 1.2em; color: #333; margin-top: 20px; }
+    button { padding: 10px 20px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h2>🖼️ Upload an Image for OCR</h2>
+  <form action="/predict" method="POST" enctype="multipart/form-data">
+    <input type="file" name="image" accept="image/*" required>
+    <button type="submit">Nhận dạng</button>
+  </form>
+
+  {% if image_path %}
+    <h3>Ảnh của bạn:</h3>
+    <img src="{{ image_path }}" alt="uploaded">
+  {% endif %}
+
+  {% if result %}
+    <div class="result">
+      <h3>Kết quả OCR:</h3>
+      <p>{{ result }}</p>
+    </div>
+  {% endif %}
+</body>
+</html>
